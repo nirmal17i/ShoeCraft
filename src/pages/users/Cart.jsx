@@ -1,6 +1,16 @@
+
 import { DB } from './components/Header'
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+
+import {
+  fetchCart,
+  updateCartQuantity,
+  removeFromCart,
+  selectCartItems
+} from '../../redux/cartSlice'
+
 import {
   ShoppingCart,
   Trash2,
@@ -15,56 +25,44 @@ import Footer from './components/Footer'
 
 function Cart() {
   const navigate = useNavigate()
+  const dispatch = useDispatch()
 
-  const [cartItems, setCartItems] = useState([])
+  // cart data
+  const cartItems = useSelector(selectCartItems)
+  const loading = useSelector(state => state.cart.loading)
+  const error = useSelector(state => state.cart.error)
+
   const [products, setProducts] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
 
   const user = JSON.parse(localStorage.getItem('user') || 'null')
   const userId = user?.id
 
+
   useEffect(() => {
-    const fetchCart = async () => {
+    if (!userId) return
+
+    dispatch(fetchCart(userId))
+
+    const fetchProducts = async () => {
       try {
-        setLoading(true)
-        setError('')
+        const response = await fetch(`${DB}/products`)
 
-        const [cartResponse, productResponse] = await Promise.all([
-          fetch(`${DB}/cart`),
-          fetch(`${DB}/products`)
-        ])
-
-        if (!cartResponse.ok || !productResponse.ok) {
-          throw new Error('Failed to load cart')
+        if (!response.ok) {
+          throw new Error('Failed to load products')
         }
 
-        const cartData = await cartResponse.json()
-        const productData = await productResponse.json()
-
-        const userCart = cartData.filter(
-          item =>
-            String(item.userId) === String(userId) &&
-            Number(item.status ?? 1) === 1
-        )
-
-        setCartItems(userCart)
+        const productData = await response.json()
         setProducts(productData)
 
       } catch (err) {
-        setError(err.message)
-      } finally {
-        setLoading(false)
+        console.error(err)
       }
     }
 
-    if (userId) {
-      fetchCart()
-    } else {
-      setLoading(false)
-    }
-  }, [userId])
+    fetchProducts()
+  }, [userId, dispatch])
 
+  // CONNECT CART ITEMS WITH PRODUCTS
   const items = cartItems
     .map(item => {
       const product = products.find(
@@ -81,97 +79,30 @@ function Cart() {
     })
     .filter(Boolean)
 
+  // totak
   const subtotal = items.reduce(
     (total, item) =>
       total + Number(item.product.price) * item.quantity,
     0
   )
 
-
-  const updateQuantity = async (item, change) => {
+  // quantity change
+  const updateQuantity = (item, change) => {
     const newQuantity = Number(item.quantity) + change
 
     if (newQuantity < 1) return
 
-    setCartItems(previous =>
-      previous.map(cartItem =>
-        String(cartItem.id) === String(item.id)
-          ? { ...cartItem, quantity: newQuantity }
-          : cartItem
-      )
+    dispatch(
+      updateCartQuantity({
+        id: item.id,
+        quantity: newQuantity
+      })
     )
-
-    try {
-      const response = await fetch(
-        `${DB}/cart/${item.id}`,
-        {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            quantity: newQuantity
-          })
-        }
-      )
-
-      if (!response.ok) {
-        throw new Error('Failed to update quantity')
-      }
-
-    } catch (err) {
-      console.error(err)
-      setError('Failed to save quantity. Please try again.')
-
-      try {
-        const response = await fetch(
-          `${DB}/cart/${item.id}`
-        )
-
-        if (response.ok) {
-          const serverItem = await response.json()
-
-          setCartItems(previous =>
-            previous.map(cartItem =>
-              String(cartItem.id) === String(item.id)
-                ? {
-                    ...cartItem,
-                    quantity: Number(serverItem.quantity || 1)
-                  }
-                : cartItem
-            )
-          )
-        }
-      } catch (fetchError) {
-        console.error(fetchError)
-      }
-    }
   }
 
-  const removeItem = async item => {
-    try {
-      setError('')
-
-      const response = await fetch(
-        `${DB}/cart/${item.id}`,
-        {
-          method: 'DELETE'
-        }
-      )
-
-      if (!response.ok) {
-        throw new Error('Failed to delete item')
-      }
-
-      setCartItems(previous =>
-        previous.filter(
-          cartItem => String(cartItem.id) !== String(item.id)
-        )
-      )
-
-    } catch (err) {
-      setError(err.message)
-    }
+  // Remove item
+  const removeItem = (item) => {
+    dispatch(removeFromCart(item.id))
   }
 
   // SEND CART TO PAYMENT PAGE
