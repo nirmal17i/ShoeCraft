@@ -6,6 +6,14 @@ import {
   useLocation,
 } from "react-router-dom";
 
+import { useDispatch, useSelector } from "react-redux";
+
+import {
+  fetchCart,
+  selectCartCount,
+  clearCartState,
+} from "../../../redux/cartSlice";
+
 import {
   ShoppingCart,
   UserRound,
@@ -24,6 +32,10 @@ export const DB = "http://localhost:3000";
 function Header() {
   const navigate = useNavigate();
   const location = useLocation();
+  const dispatch = useDispatch();
+
+  // redux use here
+  const cartCount = useSelector(selectCartCount);
 
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -33,6 +45,7 @@ function Header() {
   const [notifications, setNotifications] = useState([]);
   const [notificationLoading, setNotificationLoading] = useState(false);
 
+ 
   useEffect(() => {
     let active = true;
 
@@ -91,11 +104,11 @@ function Header() {
     };
   }, []);
 
+  // LISTEN TO USER CHANGES
   useEffect(() => {
     let active = true;
 
     const updateUser = async (event) => {
-
       if (
         event.type === "storage" &&
         event.key !== "user"
@@ -103,12 +116,12 @@ function Header() {
         return;
       }
 
-      // CHECK USER STORAGE ONLY
       const storedUser = localStorage.getItem("user");
 
       if (!storedUser) {
         setUser(null);
         setNotifications([]);
+        dispatch(clearCartState());
         setAuthLoading(false);
         return;
       }
@@ -148,6 +161,7 @@ function Header() {
         if (active) {
           setUser(null);
           setNotifications([]);
+          dispatch(clearCartState());
         }
 
       } finally {
@@ -166,7 +180,17 @@ function Header() {
       window.removeEventListener("storage", updateUser);
       window.removeEventListener("userChanged", updateUser);
     };
-  }, []);
+  }, [dispatch]);
+
+  // FETCH CART USING REDUX
+  useEffect(() => {
+    if (user?.id) {
+      dispatch(clearCartState());
+      dispatch(fetchCart(user.id));
+    } else {
+      dispatch(clearCartState());
+    }
+  }, [user?.id, dispatch]);
 
   // FETCH NOTIFICATIONS
   useEffect(() => {
@@ -241,6 +265,8 @@ function Header() {
     setNotifications([]);
     setDropdownOpen(false);
     setNotificationOpen(false);
+
+    dispatch(clearCartState());
 
     window.dispatchEvent(new Event("userChanged"));
 
@@ -478,7 +504,6 @@ function Header() {
                             className="flex gap-3 border-b border-gray-100 px-4 py-3 transition hover:bg-amber-50/50"
                           >
 
-                            {/* IMAGE */}
                             {item.image ? (
                               <img
                                 src={getImageUrl(item.image)}
@@ -491,7 +516,6 @@ function Header() {
                               </div>
                             )}
 
-                            {/* DETAILS */}
                             <div className="min-w-0 flex-1">
 
                               <h4 className="truncate text-sm font-bold text-gray-900">
@@ -534,13 +558,19 @@ function Header() {
                 )}
               </div>
 
-              {/* CART */}
+              
               <button
                 onClick={() => navigate("/cart")}
-                className="flex items-center gap-2 rounded-lg bg-gray-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-700"
+                className="relative flex items-center gap-2 rounded-lg bg-gray-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-700"
               >
                 <ShoppingCart size={18} />
                 Cart
+
+                {cartCount > 0 && (
+                  <span className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+                    {cartCount > 99 ? "99+" : cartCount}
+                  </span>
+                )}
               </button>
 
             </>

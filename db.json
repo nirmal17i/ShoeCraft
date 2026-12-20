@@ -215,96 +215,23 @@
       "productId": "PfkdhjsghayGT",
       "quantity": 1,
       "status": 0,
-      "id": "PQ1ot96C_FI",
-      "purchaseDate": "11 Nov 2026, 12:00 pm"
+      "id": "wQTBFIICJcE",
+      "purchaseDate": "10 Dec 2026, 10:40 am",
+      "orderId": "SC6879438371"
     },
     {
       "userId": "GjrnOPujfn",
-      "productId": "QTWYsjakamtgd",
-      "quantity": 1,
-      "status": 0,
-      "id": "zD911XjmHAQ",
-      "purchaseDate": "11 Nov 2026, 12:00 pm"
-    },
-    {
-      "userId": "GjrnOPujfn",
-      "productId": "LGhdjsYGEH",
-      "quantity": 1,
-      "status": 0,
-      "id": "y_7ywNGNi3w",
-      "purchaseDate": "11 Nov 2026, 12:04 pm"
-    },
-    {
-      "userId": "GjrnOPujfn",
-      "productId": "JruhfjtHSGd",
-      "quantity": 1,
-      "status": 0,
-      "id": "QzoMn_MYCzE",
-      "purchaseDate": "11 Nov 2026, 12:07 pm",
-      "orderId": "SC4379029829"
-    },
-    {
-      "userId": "Keijdhryt",
-      "productId": "LGhdjsYGEH",
-      "quantity": 1,
-      "status": 0,
-      "id": "PbA-IXv8PY8",
-      "purchaseDate": "11 Nov 2026, 1:13 pm",
-      "orderId": "SC4383030765"
-    },
-    {
-      "userId": "5",
-      "productId": "_U3xnZrFbXw",
-      "quantity": 1,
-      "status": 0,
-      "id": "LXVCl_aidhg",
-      "purchaseDate": "18 Nov 2026, 11:57 pm",
-      "orderId": "SC5026449375"
-    },
-    {
-      "userId": "GjrnOPujfn",
-      "productId": "LGhdjsYGEH",
-      "quantity": 1,
-      "status": 0,
-      "id": "ufq_0GZuZKs",
-      "purchaseDate": "22 Nov 2026, 8:39 am",
-      "orderId": "SC5316958782"
-    },
-    {
-      "userId": "GjrnOPujfn",
-      "productId": "oRgKZg2HIBM",
-      "quantity": 1,
-      "status": 0,
-      "id": "LbVtC_6d2_4",
-      "purchaseDate": "22 Nov 2026, 8:40 am",
-      "orderId": "SC5317033870"
-    },
-    {
-      "userId": "GjrnOPujfn",
-      "productId": "LGhdjsYGEH",
+      "productId": "shoe004",
       "quantity": 2,
-      "status": 0,
-      "id": "thrx8iX-UHc",
-      "purchaseDate": "24 Nov 2026, 11:19 am",
-      "orderId": "SC5499395580"
+      "status": 1,
+      "id": "VaYJVdpIsY8"
     },
     {
       "userId": "GjrnOPujfn",
       "productId": "PfkdhjsghayGT",
       "quantity": 1,
-      "status": 0,
-      "id": "lX_yypl9cio",
-      "purchaseDate": "1 Dec 2026, 3:42 pm",
-      "orderId": "SC6119973236"
-    },
-    {
-      "userId": "GjrnOPujfn",
-      "productId": "shoe003",
-      "quantity": 1,
-      "status": 0,
-      "id": "edTl1hEurC8",
-      "purchaseDate": "1 Dec 2026, 3:42 pm",
-      "orderId": "SC6119973236"
+      "status": 1,
+      "id": "G3HXlTU41AM"
     }
   ],
   "stockHistory": [
