@@ -1,14 +1,17 @@
-Create branch	git switch -c name
-Change branch	git switch name
-Delete branch	git branch -d name
-Push branch	    git push -u origin name
-Pull code	    git pull
-Fetch updates	git fetch
-Merge branch	git merge name
-Check status	git status
-Stage files 	git add .
-Commit	        git commit -m "message"
-See branches	git branch -a
+Create branch	   git switch -c name
+Change branch	   git switch name
+Delete branch	   git branch -d name
+Push branch	       git push -u origin name
+Pull code	       git pull
+Fetch updates	   git fetch
+Merge branch	   git merge name
+Check status	   git status
+Stage files    	   git add .
+Commit	           git commit -m "message"
+See branches	   git branch -a
+Rename Branch      git branch -m name
+Rename Branch Push git push -u origin name
+Delete Old ONe     git push origin --delete name
 
 
 Run Upload ser  node uploadServer.js
